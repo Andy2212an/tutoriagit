@@ -1,0 +1,367 @@
+═══════════════════════════════════════════════════════════════════════════
+🎯 MÓDULO DE IMPORTACIÓN MASIVA DE ESTUDIANTES - SISTEMA TUTORÍA
+═══════════════════════════════════════════════════════════════════════════
+
+✅ IMPLEMENTADO EXITOSAMENTE
+
+Este sistema permite registrar múltiples estudiantes de una sola vez desde
+un archivo Excel (CSV), ahorrando tiempo y evitando errores de digitación.
+
+═══════════════════════════════════════════════════════════════════════════
+📁 ARCHIVOS CREADOS
+═══════════════════════════════════════════════════════════════════════════
+
+1. CONTROLADOR:
+   ✅ app/Controllers/Admin/ImportarController.php
+      - Procesa la importación desde CSV
+      - Valida datos
+      - Crea personas, estudiantes, usuarios, matrículas
+      - Vincula apoderados
+      - Genera reportes de errores
+
+2. VISTA:
+   ✅ app/Views/admin/importar/index.php
+      - Interfaz para subir archivos CSV
+      - Drag & Drop
+      - Descarga de plantilla e instrucciones
+      - Instrucciones visuales paso a paso
+
+3. RUTAS (app/Config/Routes.php):
+   ✅ admin/importar
+   ✅ admin/importar/procesar
+   ✅ admin/importar/descargar-plantilla
+   ✅ admin/importar/descargar-instrucciones
+
+4. PLANTILLAS Y DOCUMENTACIÓN (public/plantillas/):
+   ✅ PLANTILLA_IMPORTAR_ESTUDIANTES.csv
+      - Archivo Excel con 3 ejemplos de registros
+      - 27 columnas configuradas correctamente
+      
+   ✅ INSTRUCCIONES_IMPORTACION.txt
+      - Instrucciones detalladas (200+ líneas)
+      - Explicación de cada columna
+      - Reglas y validaciones
+      - Ejemplos prácticos
+      - Solución de errores comunes
+      
+   ✅ README_IMPORTACION.md
+      - Guía rápida en formato Markdown
+      - Pasos resumidos
+      - Casos de uso
+      - Tips y consejos
+
+5. INTEGRACIÓN:
+   ✅ Botón "Importar desde Excel" en app/Views/admin/matriculas/index.php
+   ✅ Documentación agregada en bloc.txt
+
+═══════════════════════════════════════════════════════════════════════════
+🚀 CÓMO USAR EL SISTEMA
+═══════════════════════════════════════════════════════════════════════════
+
+PASO 1: Acceder al Módulo
+──────────────────────────────────────────────────────────────────────────
+1. Ingresar como Administrador
+2. Ir a: Gestionar Matrículas
+3. Clic en botón verde "Importar desde Excel"
+
+PASO 2: Descargar Plantilla
+──────────────────────────────────────────────────────────────────────────
+1. Clic en "Descargar Plantilla CSV"
+2. Clic en "Descargar Instrucciones"
+3. Leer las instrucciones completamente
+
+PASO 3: Preparar Datos en Excel
+──────────────────────────────────────────────────────────────────────────
+1. Abrir PLANTILLA_IMPORTAR_ESTUDIANTES.csv en Excel
+2. Eliminar las 3 filas de ejemplo (mantener encabezados)
+3. Agregar una fila por cada estudiante
+4. Llenar las columnas obligatorias:
+   - DNI (8 dígitos)
+   - APELLIDOS
+   - NOMBRES
+   - GENERO (MASCULINO o FEMENINO)
+   - FECHA_NACIMIENTO (YYYY-MM-DD)
+   - NIVEL (PRIMARIA o SECUNDARIA)
+   - GRADO (1-6 para primaria, 1-5 para secundaria)
+   - SECCION (A, B, C, etc.)
+   - ALECTIVO (2025)
+   - FECHA_MATRICULA (YYYY-MM-DD)
+
+5. Llenar columnas opcionales:
+   - DIRECCION
+   - TELEFONO
+   - EMAIL
+   - OBSERVACIONES
+
+6. Agregar apoderados (hasta 2 por estudiante):
+   - DNI_APODERADO1, NOMBRES_APODERADO1, etc.
+   - DNI_APODERADO2, NOMBRES_APODERADO2, etc.
+
+PASO 4: Guardar como CSV
+──────────────────────────────────────────────────────────────────────────
+1. Archivo → Guardar como
+2. Tipo: CSV (delimitado por comas) (*.csv)
+3. Codificación: UTF-8
+4. Nombre sugerido: estudiantes_2025_primaria_1a.csv
+
+PASO 5: Importar en el Sistema
+──────────────────────────────────────────────────────────────────────────
+1. Arrastrar archivo CSV o hacer clic en "Seleccionar Archivo"
+2. Verificar que el nombre del archivo aparezca en verde
+3. Clic en "Importar Estudiantes"
+4. Esperar a que termine (no cerrar la página)
+
+PASO 6: Revisar Resultados
+──────────────────────────────────────────────────────────────────────────
+El sistema mostrará:
+
+✅ Importación completada:
+   - Estudiantes importados exitosamente: X
+   
+❌ Errores encontrados (si hay):
+   - Fila X: DNI duplicado
+   - Fila Y: Grupo no encontrado
+   - etc.
+
+═══════════════════════════════════════════════════════════════════════════
+✨ QUÉ CREA EL SISTEMA AUTOMÁTICAMENTE
+═══════════════════════════════════════════════════════════════════════════
+
+Por cada estudiante importado correctamente:
+
+1. PERSONA
+   ├─ DNI, nombres, apellidos
+   ├─ Fecha de nacimiento, género
+   ├─ Dirección, teléfono, email
+   └─ Foto (puede agregarse después)
+
+2. USUARIO
+   ├─ Usuario: DNI@gmail.com
+   ├─ Contraseña: 123456
+   └─ Rol: ESTUDIANTE
+
+3. ESTUDIANTE
+   ├─ Vinculado a persona
+   ├─ Código QR: DNI
+   └─ Estado: ACTIVO
+
+4. MATRÍCULA
+   ├─ Grupo asignado
+   ├─ Fecha de matrícula
+   ├─ Estado: ACTIVO
+   └─ Observaciones
+
+5. APODERADOS (hasta 2)
+   ├─ Persona apoderado (si no existe)
+   ├─ Registro de apoderado
+   ├─ Relación (MADRE, PADRE, TUTOR, etc.)
+   └─ Vínculo estudiante-apoderado
+
+═══════════════════════════════════════════════════════════════════════════
+⚠️ REQUISITOS IMPORTANTES
+═══════════════════════════════════════════════════════════════════════════
+
+ANTES DE IMPORTAR:
+
+✅ Los GRUPOS/AULAS deben existir en el sistema
+   Ejemplo: PRIMARIA 1 A del año 2025
+   Crear en: Admin → Gestionar Grupos
+
+✅ Los DNI deben ser únicos
+   No puede haber 2 estudiantes con el mismo DNI
+
+✅ Formato de fechas: YYYY-MM-DD
+   Correcto: 2010-05-15
+   Incorrecto: 15/05/2010
+
+✅ Género: MASCULINO o FEMENINO (mayúsculas)
+
+✅ Nivel: PRIMARIA o SECUNDARIA (mayúsculas)
+
+✅ Grado válido para el nivel
+   PRIMARIA: 1, 2, 3, 4, 5, 6
+   SECUNDARIA: 1, 2, 3, 4, 5
+
+✅ Archivo en formato CSV (no XLS o XLSX)
+
+═══════════════════════════════════════════════════════════════════════════
+❌ ERRORES COMUNES Y SOLUCIONES
+═══════════════════════════════════════════════════════════════════════════
+
+1. "DNI duplicado"
+   Problema: El estudiante ya existe
+   Solución: Eliminar esa fila o cambiar DNI
+
+2. "Grupo no encontrado"
+   Problema: El grupo/aula no existe
+   Solución: Crear el grupo en Gestionar Grupos
+
+3. "Formato de fecha inválido"
+   Problema: Fecha incorrecta
+   Solución: Usar formato YYYY-MM-DD (2010-05-15)
+
+4. "Género inválido"
+   Problema: Valor diferente a MASCULINO o FEMENINO
+   Solución: Usar solo MASCULINO o FEMENINO
+
+5. "Nivel inválido"
+   Problema: Valor diferente a PRIMARIA o SECUNDARIA
+   Solución: Usar solo PRIMARIA o SECUNDARIA
+
+6. "Columna faltante"
+   Problema: Se modificaron los encabezados
+   Solución: Usar la plantilla original
+
+7. "El archivo debe ser CSV"
+   Problema: Archivo en formato XLS o XLSX
+   Solución: Guardar como CSV (delimitado por comas)
+
+═══════════════════════════════════════════════════════════════════════════
+💡 CONSEJOS Y MEJORES PRÁCTICAS
+═══════════════════════════════════════════════════════════════════════════
+
+✅ PROBAR PRIMERO con 2-3 estudiantes
+   - Verificar que todo funcione correctamente
+   - Ajustar formato si es necesario
+
+✅ REVISAR BIEN los DNI
+   - 8 dígitos
+   - Sin espacios ni guiones
+   - Únicos (no repetidos)
+
+✅ CREAR LOS GRUPOS antes de importar
+   - Verificar nivel, grado, sección, año
+   - Marcar como activos
+
+✅ USAR MAYÚSCULAS para nombres
+   - Mantiene consistencia en la base de datos
+   - Facilita búsquedas
+
+✅ HACER RESPALDO del archivo CSV
+   - Por si necesita corregir errores
+   - Para futuras referencias
+
+✅ APODERADOS REUTILIZABLES
+   - Si un apoderado tiene el mismo DNI, se reutiliza
+   - Útil para hermanos
+
+✅ AGREGAR APODERADOS DESPUÉS
+   - No es obligatorio incluirlos en la importación
+   - Se pueden vincular manualmente después
+
+═══════════════════════════════════════════════════════════════════════════
+📊 EJEMPLO DE USO REAL
+═══════════════════════════════════════════════════════════════════════════
+
+CASO: Matricular 30 estudiantes de PRIMARIA 1° A para el año 2025
+
+PREPARACIÓN:
+1. Crear grupo en el sistema:
+   - Nivel: PRIMARIA
+   - Grado: 1
+   - Sección: A
+   - Año Lectivo: 2025
+   - Estado: ACTIVO
+
+2. Descargar plantilla CSV
+
+LLENADO:
+3. Abrir plantilla en Excel
+4. Agregar 30 filas con datos:
+   - Fila 2: Estudiante 1
+   - Fila 3: Estudiante 2
+   - ...
+   - Fila 31: Estudiante 30
+
+5. Completar columnas obligatorias para cada estudiante
+6. Agregar apoderados (opcional)
+
+IMPORTACIÓN:
+7. Guardar como: primaria_1a_2025.csv
+8. Ir a: Admin → Gestionar Matrículas → Importar desde Excel
+9. Subir archivo
+10. Clic en "Importar Estudiantes"
+
+RESULTADO:
+✅ 30 estudiantes matriculados
+✅ 30 usuarios creados (DNI@gmail.com / 123456)
+✅ 30 códigos QR generados
+✅ Apoderados vinculados (si se incluyeron)
+
+TIEMPO ESTIMADO: 2-3 minutos
+(vs. 30-45 minutos haciéndolo uno por uno)
+
+═══════════════════════════════════════════════════════════════════════════
+🔐 ACCESO DE ESTUDIANTES
+═══════════════════════════════════════════════════════════════════════════
+
+Después de la importación, los estudiantes pueden ingresar con:
+
+Usuario: DNI@gmail.com
+   Ejemplo: 12345678@gmail.com
+
+Contraseña: 123456
+
+URL: https://tutoria.test/index.php/login?rol=ESTUDIANTE
+
+RECOMENDACIÓN: Pedir a los estudiantes que cambien su contraseña en el
+primer inicio de sesión.
+
+═══════════════════════════════════════════════════════════════════════════
+📁 UBICACIÓN DE ARCHIVOS
+═══════════════════════════════════════════════════════════════════════════
+
+PLANTILLAS:
+C:\laragon\www\Tutoria\public\plantillas\
+├── PLANTILLA_IMPORTAR_ESTUDIANTES.csv
+├── INSTRUCCIONES_IMPORTACION.txt
+└── README_IMPORTACION.md
+
+CONTROLADOR:
+C:\laragon\www\Tutoria\app\Controllers\Admin\ImportarController.php
+
+VISTA:
+C:\laragon\www\Tutoria\app\Views\admin\importar\index.php
+
+RUTAS:
+C:\laragon\www\Tutoria\app\Config\Routes.php (líneas 97-101)
+
+═══════════════════════════════════════════════════════════════════════════
+✅ VERIFICACIÓN DE INSTALACIÓN
+═══════════════════════════════════════════════════════════════════════════
+
+Para verificar que todo está instalado correctamente:
+
+1. Ingresar como Administrador
+2. Ir a: Gestionar Matrículas
+3. Verificar que aparezca el botón verde "Importar desde Excel"
+4. Hacer clic en el botón
+5. Debe mostrar la página de importación
+6. Verificar que los botones de descarga funcionen:
+   - Descargar Plantilla CSV
+   - Descargar Instrucciones
+
+Si todo funciona, ¡la instalación está completa!
+
+═══════════════════════════════════════════════════════════════════════════
+📞 SOPORTE Y PREGUNTAS
+═══════════════════════════════════════════════════════════════════════════
+
+Si tiene problemas o dudas:
+
+1. Revisar las instrucciones detalladas (INSTRUCCIONES_IMPORTACION.txt)
+2. Verificar los requisitos previos
+3. Probar con un archivo pequeño (2-3 estudiantes)
+4. Revisar los mensajes de error mostrados por el sistema
+5. Verificar formato de fechas y valores de las columnas
+
+El sistema proporciona mensajes de error detallados que indican exactamente
+qué línea del archivo tiene problemas y cuál es el error.
+
+═══════════════════════════════════════════════════════════════════════════
+
+¡Sistema de Importación Masiva listo para usar!
+
+Ahorre tiempo y evite errores al matricular múltiples estudiantes.
+
+═══════════════════════════════════════════════════════════════════════════

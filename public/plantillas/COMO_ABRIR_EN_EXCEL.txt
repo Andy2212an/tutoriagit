@@ -1,0 +1,238 @@
+═══════════════════════════════════════════════════════════════════════════
+📝 CÓMO ABRIR CORRECTAMENTE LA PLANTILLA CSV EN EXCEL
+═══════════════════════════════════════════════════════════════════════════
+
+Si al abrir el archivo CSV en Excel ve todos los datos en una sola columna,
+siga estos pasos para abrirlo correctamente:
+
+═══════════════════════════════════════════════════════════════════════════
+✅ MÉTODO 1: ABRIR DIRECTAMENTE (RECOMENDADO)
+═══════════════════════════════════════════════════════════════════════════
+
+1. Hacer DOBLE CLIC en el archivo PLANTILLA_IMPORTAR_ESTUDIANTES.csv
+
+2. Excel debería reconocer automáticamente las columnas separadas por ";"
+
+3. Verificar que vea las columnas separadas:
+   - Columna A: DNI
+   - Columna B: TIPO_DOCUMENTO
+   - Columna C: APELLIDOS
+   - etc.
+
+Si las columnas NO están separadas, use el MÉTODO 2.
+
+═══════════════════════════════════════════════════════════════════════════
+✅ MÉTODO 2: IMPORTAR DATOS (SI MÉTODO 1 NO FUNCIONA)
+═══════════════════════════════════════════════════════════════════════════
+
+EXCEL 2016 o SUPERIOR:
+───────────────────────────────────────────────────────────────────────────
+1. Abrir Excel (nuevo libro en blanco)
+
+2. Ir a la pestaña "DATOS"
+
+3. Clic en "Desde texto/CSV" o "Obtener datos" → "Desde archivo" → "Desde texto/CSV"
+
+4. Seleccionar archivo: PLANTILLA_IMPORTAR_ESTUDIANTES.csv
+
+5. En la ventana de vista previa:
+   - Delimitador: Punto y coma (;)
+   - Codificación: UTF-8 o 65001
+   - Verificar que las columnas se vean correctamente
+
+6. Clic en "Cargar" o "Importar"
+
+7. Los datos aparecerán en columnas separadas
+
+EXCEL 2013 o ANTERIOR:
+───────────────────────────────────────────────────────────────────────────
+1. Abrir Excel (nuevo libro en blanco)
+
+2. Ir a la pestaña "DATOS"
+
+3. Clic en "Desde texto"
+
+4. Seleccionar archivo: PLANTILLA_IMPORTAR_ESTUDIANTES.csv
+
+5. Asistente para importar texto - Paso 1 de 3:
+   - Tipo de archivo: Delimitados
+   - Clic en "Siguiente"
+
+6. Paso 2 de 3:
+   - Delimitadores: Marcar SOLO "Punto y coma"
+   - Desmarcar: Tabulación, Coma, Espacio, Otro
+   - Verificar vista previa (deben verse las columnas)
+   - Clic en "Siguiente"
+
+7. Paso 3 de 3:
+   - Formato de datos: General (para todas las columnas)
+   - Clic en "Finalizar"
+
+8. Elegir dónde colocar los datos:
+   - Hoja de cálculo existente: =$A$1
+   - Clic en "Aceptar"
+
+═══════════════════════════════════════════════════════════════════════════
+✅ MÉTODO 3: USAR BUSCAR Y REEMPLAZAR
+═══════════════════════════════════════════════════════════════════════════
+
+Si los datos están en una sola columna (columna A):
+
+1. Seleccionar toda la columna A
+
+2. Ir a: Inicio → Buscar y seleccionar → Reemplazar
+   (o presionar Ctrl + L)
+
+3. En la ventana:
+   - Buscar: ;
+   - Reemplazar con: [Presionar Tab en el teclado]
+
+4. Clic en "Reemplazar todos"
+
+5. Excel debería separar los datos en columnas
+
+═══════════════════════════════════════════════════════════════════════════
+✅ MÉTODO 4: USAR "TEXTO EN COLUMNAS"
+═══════════════════════════════════════════════════════════════════════════
+
+Si los datos están en una sola columna:
+
+1. Seleccionar la columna A completa (con todos los datos)
+
+2. Ir a la pestaña "DATOS"
+
+3. Clic en "Texto en columnas"
+
+4. Asistente - Paso 1 de 3:
+   - Seleccionar: Delimitados
+   - Clic en "Siguiente"
+
+5. Paso 2 de 3:
+   - Delimitadores: Marcar SOLO "Punto y coma"
+   - Desmarcar: Tabulación, Coma, Espacio
+   - Verificar vista previa
+   - Clic en "Siguiente"
+
+6. Paso 3 de 3:
+   - Formato: General
+   - Clic en "Finalizar"
+
+7. Las columnas ahora deberían estar separadas
+
+═══════════════════════════════════════════════════════════════════════════
+📋 VERIFICACIÓN
+═══════════════════════════════════════════════════════════════════════════
+
+Después de abrir correctamente, debe ver:
+
+COLUMNA A: DNI
+COLUMNA B: TIPO_DOCUMENTO
+COLUMNA C: APELLIDOS
+COLUMNA D: NOMBRES
+COLUMNA E: GENERO
+COLUMNA F: FECHA_NACIMIENTO
+COLUMNA G: DIRECCION
+COLUMNA H: TELEFONO
+COLUMNA I: EMAIL
+COLUMNA J: NIVEL
+COLUMNA K: GRADO
+COLUMNA L: SECCION
+COLUMNA M: ALECTIVO
+COLUMNA N: FECHA_MATRICULA
+COLUMNA O: OBSERVACIONES
+COLUMNA P: DNI_APODERADO1
+... (hasta la columna AA: RELACION_APODERADO2)
+
+═══════════════════════════════════════════════════════════════════════════
+💡 CONSEJOS
+═══════════════════════════════════════════════════════════════════════════
+
+✅ El delimitador es PUNTO Y COMA (;) no coma (,)
+   Esto es importante para Excel en español
+
+✅ NO modificar los encabezados (nombres de columnas)
+   El sistema los necesita exactamente como están
+
+✅ Eliminar las filas de ejemplo antes de agregar sus datos
+   Dejar solo la fila 1 (encabezados)
+
+✅ Agregar una fila por cada estudiante que desee matricular
+
+✅ Al guardar, usar: "Guardar como" → CSV (delimitado por comas)
+   A pesar del nombre, Excel guardará con punto y coma (;)
+
+═══════════════════════════════════════════════════════════════════════════
+⚠️ PROBLEMAS COMUNES
+═══════════════════════════════════════════════════════════════════════════
+
+PROBLEMA: "Los datos siguen en una sola columna"
+SOLUCIÓN: Verificar que el delimitador sea punto y coma (;)
+          Usar MÉTODO 2 o MÉTODO 4
+
+PROBLEMA: "Algunos caracteres se ven raros (Ã±, Ã©, etc.)"
+SOLUCIÓN: Al importar, seleccionar codificación UTF-8
+
+PROBLEMA: "Excel cambió el formato de las fechas"
+SOLUCIÓN: Después de importar, seleccionar columnas de fechas
+          Formato → Celdas → Personalizado → "yyyy-mm-dd"
+
+PROBLEMA: "Los DNI aparecen en notación científica (1.23E+07)"
+SOLUCIÓN: Seleccionar columna DNI
+          Formato → Celdas → Número → Sin decimales
+
+═══════════════════════════════════════════════════════════════════════════
+📁 GUARDAR EL ARCHIVO
+═══════════════════════════════════════════════════════════════════════════
+
+Después de llenar los datos:
+
+1. Ir a: Archivo → Guardar como
+
+2. Tipo: CSV (delimitado por comas) (*.csv)
+   * A pesar del nombre, guardará con punto y coma (;)
+   * Esto es correcto para sistemas en español
+
+3. Nombre sugerido: estudiantes_2025_primaria_1a.csv
+
+4. Si Excel muestra advertencias sobre características:
+   - Clic en "Aceptar" o "Continuar"
+   - El formato CSV es simple pero suficiente
+
+5. NO guardar como:
+   ❌ Libro de Excel (.xlsx)
+   ❌ Libro de Excel habilitado para macros (.xlsm)
+   ❌ Otros formatos
+
+   ✅ SOLO CSV (.csv)
+
+⚠️ IMPORTANTE AL GUARDAR:
+   - Si tiene celdas vacías al final de las filas, NO hay problema
+   - El sistema ajustará automáticamente las columnas
+   - Asegúrese de que NO haya punto y coma (;) dentro de los datos
+   - Si un campo contiene punto y coma, elimínelo o reemplácelo por coma (,)
+
+═══════════════════════════════════════════════════════════════════════════
+✅ LISTO PARA IMPORTAR
+═══════════════════════════════════════════════════════════════════════════
+
+Una vez que:
+✅ Vea las columnas separadas correctamente
+✅ Haya llenado los datos de sus estudiantes
+✅ Haya guardado como CSV
+
+Ya puede importar el archivo en el sistema:
+
+1. Admin → Gestionar Matrículas → Importar desde Excel
+2. Seleccionar su archivo CSV
+3. Clic en "Importar Estudiantes"
+4. ¡Listo!
+
+═══════════════════════════════════════════════════════════════════════════
+
+Si sigue teniendo problemas, verifique:
+- Que el archivo tenga extensión .csv
+- Que esté usando punto y coma (;) como separador
+- Que los encabezados no estén modificados
+- Que haya eliminado las filas de ejemplo
+
+═══════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,30 @@
+# ========================================
+# CONFIGURACIÓN COMPLETADA
+# ========================================
+
+✅ Ya ejecutaste:
+   - php spark migrate (creó tabla usuarios)
+   - php spark db:seed SUsuarios (insertó admin)
+
+# ========================================
+# AHORA EJECUTA EN HEIDISQL
+# ========================================
+
+1. Abre HeidiSQL y conecta a la base de datos 'tutoria'
+
+2. Abre el archivo: database/EJECUTAR_EN_HEIDI.sql
+
+3. Presiona F9 o clic en "Ejecutar"
+
+4. Espera a que termine (debería decir "✅ BASE DE DATOS CONFIGURADA")
+
+# ========================================
+# VERIFICAR
+# ========================================
+SELECT * FROM usuarios;
+SELECT * FROM personas;
+SELECT * FROM estudiantes;
+SELECT * FROM grupos;
+
+-- Ver si el código QR se generó
+SELECT * FROM vista_estudiantes_grupos;

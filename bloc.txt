@@ -1,0 +1,131 @@
+📚 INSTALACIÓN CORRECTA - SISTEMA TUTORÍA
+
+1.- Importar SQL en HeidiSQL:
+    database\tutoria_ACTUALIZADO_2025.sql
+
+2.- Ejecutar migrations:
+    php spark migrate
+
+3.- Crear usuario admin:
+    php spark db:seed SUsuarios
+
+4.- ACCESOS AL SISTEMA:
+
+    🔐 ADMINISTRADOR:
+    Usuario: admin22
+    Contraseña: password
+    URL: https://tutoria.test/index.php/login?rol=ADMIN
+
+    🔐 DOCENTES:
+    Usuario: DNI@gmail.com (Ejemplo: 12345678@gmail.com)
+    Contraseña: 123456
+    URL: https://tutoria.test/index.php/login?rol=DOCENTE
+
+    🔐 ESTUDIANTES:
+    Usuario: DNI@gmail.com (se crea automáticamente al matricular)
+    Contraseña: 123456
+    URL: https://tutoria.test/index.php/login?rol=ESTUDIANTE
+
+    🔐 APODERADOS:
+    Usuario: DNI@gmail.com (se crea al vincular con estudiante)
+    Contraseña: 123456
+    URL: https://tutoria.test/index.php/login?rol=APODERADO
+
+5.- ⚠️ GESTIÓN DE MATRÍCULAS (ELIMINAR, RETIRAR, TRASLADAR):
+
+    📋 OPCIONES DISPONIBLES:
+    
+    A) ELIMINAR MATRÍCULA (Botón Rojo - Borrar permanentemente)
+       ✅ Elimina el registro de matrícula
+       ✅ Marca estudiante como INACTIVO (activo = 0)
+       ✅ Elimina usuario y código QR del estudiante
+       ✅ Desactiva vínculos con apoderados
+       ✅ MANTIENE persona, estudiante y apoderados en base de datos
+       
+    B) CAMBIAR A "RETIRADO" (Editar matrícula → Estado: RETIRADO)
+       ✅ Mantiene registro de matrícula con estado RETIRADO
+       ✅ Marca estudiante como INACTIVO
+       ✅ Elimina usuario y código QR
+       ✅ Desactiva vínculos con apoderados
+       ✅ Conserva historial completo (matrícula + asistencias)
+       
+    C) CAMBIAR A "TRASLADADO" (Editar matrícula → Estado: TRASLADADO)
+       ✅ Similar a RETIRADO
+       ✅ Útil para diferenciar motivo de retiro
+       
+    ✨ REMATRICULAR ESTUDIANTE:
+    Después de eliminar o marcar como RETIRADO/TRASLADADO:
+    
+    1. Admin → Gestionar Matrículas → Crear nueva matrícula
+    2. Seleccionar estudiante de la lista desplegable
+       (El estudiante aparecerá porque está activo=0)
+    3. Asignar nuevo grupo y datos
+    4. Sistema automáticamente:
+       ✅ Crea nuevo usuario (DNI@gmail.com / 123456)
+       ✅ Genera nuevo código QR
+       ✅ Reactiva estudiante (activo = 1)
+       ✅ Reactiva vínculos con apoderados
+    
+    🔄 REACTIVAR DESDE ESTADO RETIRADO/TRASLADADO:
+    
+    1. Admin → Gestionar Matrículas → Ver matrícula RETIRADA
+    2. Clic en "Editar"
+    3. Cambiar estado a "ACTIVO"
+    4. Sistema automáticamente:
+       ✅ Reactiva estudiante
+       ✅ Crea nuevo usuario
+       ✅ Reactiva apoderados
+       ✅ Mantiene historial de asistencias
+
+6.- 📊 IMPORTACIÓN MASIVA DE ESTUDIANTES:
+
+    El sistema permite importar múltiples estudiantes desde un archivo Excel (CSV).
+    
+    📁 UBICACIÓN:
+    Admin → Gestionar Matrículas → "Importar desde Excel"
+    
+    📥 ARCHIVOS INCLUIDOS:
+    ✅ PLANTILLA_IMPORTAR_ESTUDIANTES.csv (plantilla Excel)
+    ✅ INSTRUCCIONES_IMPORTACION.txt (instrucciones detalladas)
+    ✅ README_IMPORTACION.md (guía rápida)
+    
+    Ubicación: public/plantillas/
+    
+    🚀 PASOS RÁPIDOS:
+    1. Descargar plantilla CSV desde el sistema
+    2. Llenar datos en Excel (DNI, nombres, grupo, apoderados, etc.)
+    3. Guardar como CSV (UTF-8, delimitado por comas)
+    4. Importar desde el sistema
+    5. Revisar resultados (éxitos y errores)
+    
+    ✨ QUÉ SE CREA AUTOMÁTICAMENTE:
+    - Personas (estudiantes y apoderados)
+    - Estudiantes
+    - Usuarios (DNI@gmail.com / 123456)
+    - Matrículas en grupos especificados (fecha actual)
+    - Vínculos con apoderados
+    - Códigos QR para asistencias
+    
+    📝 NO NECESITA INGRESAR:
+    - Email del estudiante (se puede agregar después)
+    - Fecha de matrícula (se genera con la fecha actual)
+    - Usuario ni contraseña (se crean automáticamente)
+    
+    ⚠️ REQUISITOS:
+    - Los grupos/aulas deben existir previamente
+    - DNI debe tener 8 dígitos (únicos)
+    - Fechas de nacimiento en formato YYYY-MM-DD
+    - Género: MASCULINO o FEMENINO
+    - Nivel: PRIMARIA o SECUNDARIA
+    
+    💡 CONSEJOS:
+    - Probar primero con 2-3 estudiantes
+    - Los apoderados se reutilizan si tienen mismo DNI
+    - Se pueden agregar hasta 2 apoderados por estudiante
+    - Si hay errores, se muestran con detalle para corregir
+
+📝 IMPORTANTE:
+- Los usuarios se generan con el DNI del campo personas.dni
+- Formato: DNI@gmail.com
+- Contraseña por defecto: 123456
+- Se puede cambiar después del primer login

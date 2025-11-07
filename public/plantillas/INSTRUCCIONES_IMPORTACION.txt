@@ -1,0 +1,314 @@
+═══════════════════════════════════════════════════════════════════════════
+📋 INSTRUCCIONES PARA IMPORTACIÓN MASIVA DE ESTUDIANTES
+═══════════════════════════════════════════════════════════════════════════
+
+📁 ARCHIVO: PLANTILLA_IMPORTAR_ESTUDIANTES.csv
+
+Este archivo permite registrar múltiples estudiantes de una sola vez, incluyendo:
+✅ Datos personales del estudiante
+✅ Matrícula en grupo/aula
+✅ Hasta 2 apoderados por estudiante
+✅ Creación automática de usuarios
+
+═══════════════════════════════════════════════════════════════════════════
+📊 COLUMNAS DEL ARCHIVO (OBLIGATORIAS Y OPCIONALES)
+═══════════════════════════════════════════════════════════════════════════
+
+🔴 DATOS DEL ESTUDIANTE (OBLIGATORIOS)
+────────────────────────────────────────────────────────────────────────────
+1. DNI                   → DNI del estudiante (8 dígitos)
+                           Ejemplo: 12345678
+
+2. TIPO_DOCUMENTO        → Tipo de documento
+                           Valores: DNI, PASAPORTE, CARNET_EXTRANJERIA, OTRO
+                           Predeterminado: DNI
+
+3. APELLIDOS             → Apellidos completos del estudiante
+                           Ejemplo: PÉREZ GARCÍA
+
+4. NOMBRES               → Nombres completos del estudiante
+                           Ejemplo: JUAN CARLOS
+
+5. GENERO                → Género del estudiante
+                           Valores: MASCULINO, FEMENINO
+                           Ejemplo: MASCULINO
+
+6. FECHA_NACIMIENTO      → Fecha de nacimiento (formato: YYYY-MM-DD)
+                           Ejemplo: 2010-05-15
+
+7. NIVEL                 → Nivel educativo
+                           Valores: PRIMARIA, SECUNDARIA
+                           Ejemplo: PRIMARIA
+
+8. GRADO                 → Grado (1 al 6 para primaria, 1 al 5 para secundaria)
+                           Ejemplo: 1
+
+9. SECCION               → Sección del aula
+                           Ejemplo: A
+
+10. ALECTIVO             → Año lectivo
+                           Ejemplo: 2025
+
+🟡 DATOS DEL ESTUDIANTE (OPCIONALES)
+────────────────────────────────────────────────────────────────────────────
+11. DIRECCION            → Dirección de domicilio
+                           Ejemplo: Av. Los Pinos 123, Pueblo Nuevo
+
+12. TELEFONO             → Teléfono del estudiante o familia
+                           Ejemplo: 987654321
+
+13. OBSERVACIONES        → Observaciones de la matrícula
+                           Ejemplo: Necesita atención especial
+
+🔵 DATOS GENERADOS AUTOMÁTICAMENTE (NO INGRESAR)
+────────────────────────────────────────────────────────────────────────────
+✅ EMAIL                 → No es necesario, se puede agregar después manualmente
+✅ FECHA_MATRICULA       → Se genera automáticamente con la fecha actual (hoy)
+✅ USUARIO               → Se crea automáticamente: DNI@gmail.com
+✅ CONTRASEÑA            → Se genera automáticamente: 123456
+✅ CÓDIGO QR             → Se genera automáticamente con el DNI
+
+🟢 APODERADO 1 (PRINCIPAL)
+────────────────────────────────────────────────────────────────────────────
+14. DNI_APODERADO1       → DNI del apoderado principal (obligatorio si se incluye)
+                           Ejemplo: 87654321
+
+15. NOMBRES_APODERADO1   → Nombres del apoderado
+                           Ejemplo: MARÍA
+
+16. APELLIDOS_APODERADO1 → Apellidos del apoderado
+                           Ejemplo: PÉREZ LÓPEZ
+
+17. TELEFONO_APODERADO1  → Teléfono del apoderado
+                           Ejemplo: 987654322
+
+18. EMAIL_APODERADO1     → Email del apoderado
+                           Ejemplo: maria.perez@example.com
+
+19. RELACION_APODERADO1  → Relación con el estudiante
+                           Valores: PADRE, MADRE, TUTOR, ABUELO, TIO, HERMANO, OTRO
+                           Ejemplo: MADRE
+
+🟢 APODERADO 2 (SECUNDARIO - OPCIONAL)
+────────────────────────────────────────────────────────────────────────────
+20. DNI_APODERADO2       → DNI del segundo apoderado
+21. NOMBRES_APODERADO2   → Nombres del segundo apoderado
+22. APELLIDOS_APODERADO2 → Apellidos del segundo apoderado
+23. TELEFONO_APODERADO2  → Teléfono del segundo apoderado
+24. EMAIL_APODERADO2     → Email del segundo apoderado
+25. RELACION_APODERADO2  → Relación con el estudiante
+
+═══════════════════════════════════════════════════════════════════════════
+📝 REGLAS Y VALIDACIONES
+═══════════════════════════════════════════════════════════════════════════
+
+✅ FORMATO DE FECHAS:
+   - Usar siempre formato: YYYY-MM-DD
+   - Ejemplo correcto: 2010-05-15
+   - Ejemplo incorrecto: 15/05/2010
+
+✅ DNI:
+   - Debe tener exactamente 8 dígitos
+   - Solo números, sin guiones ni espacios
+   - No puede repetirse (cada estudiante debe tener DNI único)
+
+✅ GÉNERO:
+   - Solo valores permitidos: MASCULINO o FEMENINO
+   - En mayúsculas
+
+✅ NIVEL:
+   - Solo valores permitidos: PRIMARIA o SECUNDARIA
+   - En mayúsculas
+
+✅ GRADO:
+   - PRIMARIA: 1, 2, 3, 4, 5, 6
+   - SECUNDARIA: 1, 2, 3, 4, 5
+
+✅ SECCIÓN:
+   - Letras: A, B, C, D, E, etc.
+   - En mayúsculas
+
+✅ RELACIÓN APODERADO:
+   - Valores permitidos: PADRE, MADRE, TUTOR, ABUELO, TIO, HERMANO, OTRO
+   - En mayúsculas
+
+✅ APODERADOS:
+   - Si incluye DNI_APODERADO1, debe incluir todos los campos del apoderado 1
+   - El apoderado 2 es completamente opcional
+   - Si un apoderado ya existe (por DNI), se reutiliza
+
+✅ GRUPOS/AULAS:
+   - El grupo debe existir previamente en el sistema
+   - Ejemplo: PRIMARIA 1 A del año 2025 debe estar creado
+
+✅ DELIMITADOR Y FORMATO:
+   - El delimitador es punto y coma (;) NO coma (,)
+   - NO usar punto y coma (;) dentro de los datos
+   - Si hay columnas vacías al final, no hay problema
+   - El sistema ajusta automáticamente las columnas
+   - Si un campo contiene punto y coma, reemplácelo por coma (,)
+
+═══════════════════════════════════════════════════════════════════════════
+🎯 EJEMPLOS DE REGISTROS VÁLIDOS
+═══════════════════════════════════════════════════════════════════════════
+
+EJEMPLO 1: Estudiante con 2 apoderados
+────────────────────────────────────────────────────────────────────────────
+DNI: 12345678
+APELLIDOS: PÉREZ GARCÍA
+NOMBRES: JUAN CARLOS
+GENERO: MASCULINO
+FECHA_NACIMIENTO: 2010-05-15
+NIVEL: PRIMARIA
+GRADO: 1
+SECCION: A
+ALECTIVO: 2025
+DNI_APODERADO1: 87654321 (Madre)
+DNI_APODERADO2: 11223344 (Padre)
+
+✅ El sistema generará automáticamente:
+   - Usuario: 12345678@gmail.com / Contraseña: 123456
+   - Fecha de matrícula: Fecha actual
+   - Código QR: 12345678
+
+EJEMPLO 2: Estudiante con 1 apoderado
+────────────────────────────────────────────────────────────────────────────
+DNI: 23456789
+APELLIDOS: GARCÍA LÓPEZ
+NOMBRES: MARÍA ELENA
+GENERO: FEMENINO
+FECHA_NACIMIENTO: 2010-08-20
+NIVEL: PRIMARIA
+GRADO: 1
+SECCION: A
+ALECTIVO: 2025
+DNI_APODERADO1: 98765432 (Madre)
+DNI_APODERADO2: (Vacío - no tiene segundo apoderado)
+
+EJEMPLO 3: Estudiante sin apoderados (se pueden vincular después)
+────────────────────────────────────────────────────────────────────────────
+DNI: 34567890
+APELLIDOS: RODRÍGUEZ PÉREZ
+NOMBRES: CARLOS ALBERTO
+GENERO: MASCULINO
+FECHA_NACIMIENTO: 2011-03-10
+NIVEL: SECUNDARIA
+GRADO: 1
+SECCION: B
+ALECTIVO: 2025
+(Todos los campos de apoderado vacíos)
+
+═══════════════════════════════════════════════════════════════════════════
+🚀 PASOS PARA IMPORTAR
+═══════════════════════════════════════════════════════════════════════════
+
+1️⃣ PREPARAR ARCHIVO:
+   - Abrir PLANTILLA_IMPORTAR_ESTUDIANTES.csv en Excel
+   - Eliminar las filas de ejemplo (líneas 2, 3, 4)
+   - Mantener SOLO la fila de encabezados (línea 1)
+
+2️⃣ LLENAR DATOS:
+   - Agregar una fila por cada estudiante
+   - Completar todas las columnas obligatorias
+   - Respetar los formatos indicados
+   - Dejar vacías las columnas opcionales si no aplican
+
+3️⃣ GUARDAR ARCHIVO:
+   - Guardar como CSV (delimitado por comas)
+   - Codificación: UTF-8
+   - Nombre sugerido: estudiantes_2025_primaria_1a.csv
+
+4️⃣ IMPORTAR EN EL SISTEMA:
+   - Ingresar al sistema como Administrador
+   - Ir a: Gestionar Matrículas → Importar desde Excel
+   - Seleccionar archivo CSV
+   - Clic en "Importar"
+   - Esperar a que termine el proceso
+
+5️⃣ REVISAR RESULTADOS:
+   - El sistema mostrará:
+     ✅ Estudiantes importados correctamente
+     ❌ Errores encontrados (con detalle)
+   - Revisar la lista de matrículas creadas
+   - Los usuarios se crean automáticamente (DNI@gmail.com / 123456)
+
+═══════════════════════════════════════════════════════════════════════════
+⚠️ ERRORES COMUNES Y SOLUCIONES
+═══════════════════════════════════════════════════════════════════════════
+
+❌ Error: "DNI duplicado"
+   Solución: Ese estudiante ya existe en el sistema. Elimine la fila o use otro DNI.
+
+❌ Error: "Grupo no encontrado"
+   Solución: Crear primero el grupo en Gestionar Grupos (ej: PRIMARIA 1 A 2025)
+
+❌ Error: "Formato de fecha inválido"
+   Solución: Use formato YYYY-MM-DD (ej: 2010-05-15, no 15/05/2010)
+
+❌ Error: "Género inválido"
+   Solución: Use solo MASCULINO o FEMENINO (en mayúsculas)
+
+❌ Error: "Nivel inválido"
+   Solución: Use solo PRIMARIA o SECUNDARIA (en mayúsculas)
+
+❌ Error: "Columna faltante"
+   Solución: No modifique los encabezados. Use la plantilla original.
+
+═══════════════════════════════════════════════════════════════════════════
+💡 CONSEJOS Y MEJORES PRÁCTICAS
+═══════════════════════════════════════════════════════════════════════════
+
+✅ Importe grupos pequeños primero (5-10 estudiantes) para probar
+✅ Revise bien los DNI antes de importar (8 dígitos, únicos)
+✅ Cree todos los grupos necesarios antes de importar
+✅ Use nombres en MAYÚSCULAS para mantener consistencia
+✅ Haga respaldo de su archivo CSV antes de importar
+✅ Verifique que las fechas estén en formato correcto
+✅ Si hay errores, corrija el archivo y vuelva a importar
+✅ Los apoderados se pueden reutilizar (si tienen mismo DNI)
+✅ Puede vincular apoderados adicionales después manualmente
+
+═══════════════════════════════════════════════════════════════════════════
+📞 RESULTADOS DE LA IMPORTACIÓN
+═══════════════════════════════════════════════════════════════════════════
+
+Al finalizar, el sistema creará automáticamente:
+
+1. PERSONAS: Registro en tabla personas (estudiantes y apoderados)
+2. ESTUDIANTES: Registro en tabla estudiantes
+3. USUARIOS: Usuario para cada estudiante (DNI@gmail.com / 123456)
+4. MATRÍCULAS: Matrícula en el grupo especificado
+5. APODERADOS: Registro de apoderados y vinculación con estudiantes
+6. CÓDIGOS QR: Generación automática para asistencias
+
+Los estudiantes podrán ingresar inmediatamente con:
+- Usuario: SuDNI@gmail.com (Ejemplo: 12345678@gmail.com)
+- Contraseña: 123456
+
+═══════════════════════════════════════════════════════════════════════════
+✅ CHECKLIST ANTES DE IMPORTAR
+═══════════════════════════════════════════════════════════════════════════
+
+□ Grupos/aulas creados en el sistema
+□ Archivo en formato CSV (no XLS o XLSX)
+□ Encabezados sin modificar
+□ DNI con 8 dígitos
+□ Fechas en formato YYYY-MM-DD
+□ Género: MASCULINO o FEMENINO
+□ Nivel: PRIMARIA o SECUNDARIA
+□ Grado válido para el nivel
+□ Año lectivo correcto
+□ Datos de apoderados completos (si se incluyen)
+□ Archivo guardado con codificación UTF-8
+
+═══════════════════════════════════════════════════════════════════════════
+📧 SOPORTE
+═══════════════════════════════════════════════════════════════════════════
+
+Si tiene problemas con la importación:
+1. Revise el archivo de log de errores
+2. Verifique que el archivo CSV esté bien formado
+3. Pruebe con un archivo pequeño (2-3 estudiantes) primero
+4. Revise que los grupos existan antes de importar
+
+═══════════════════════════════════════════════════════════════════════════
